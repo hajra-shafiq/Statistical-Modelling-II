@@ -44,6 +44,36 @@ goals_model <- glm(
 # Summary() shows the fitted coefficients, their standard errors and tests. the intercept of -0.1398 is the log of expected away goals and the home coefficient of 0.6931 and is what R adds on the log scale for a home match
 summary(goals_model)
 
+# Lets now check the fit of the venue only Poisson model 
+
+# Check the fit of the venue-only Poisson model
+plot(
+  fitted(goals_model),
+  residuals(goals_model, type = "deviance"),
+  xlab = "Fitted expected goals",
+  ylab = "Deviance residuals"
+)
+abline(h = 0, col = "red", lty = 2)
+
+# Assess which matches influence the venue-only model
+plot(
+  cooks.distance(goals_model),
+  type = "h",
+  xlab = "Match row number",
+  ylab = "Cook's distance"
+)
+
+# Lecturer's screening threshold: 8/(46 - 2*2) = 0.1905
+abline(h = 8 / (46 - 2 * 2), col = "red", lty = 2)
+
+
+
+
+
+
+
+
+
 exp(coef(goals_model)["home_awayHome"])
 # ["home_awayHome"] picks the home coefficient; exp() takes it back to the scale you want; the exponential poisson coefficient gives a multiplier for expected goals 
 
@@ -177,6 +207,524 @@ exp(confint.default(goals_rank_model, parm = "home_awayHome"))
 # (Pearson ratio = 0.99), but fixtures against the same
 # opponent may be related. Prediction on new matches was not tested.
 
+
+
+
+# Examine residuals after accounting for venue and opponent rank
+plot(
+  fitted(goals_rank_model),
+  residuals(goals_rank_model, type = "deviance"),
+  xlab = "Fitted expected goals",
+  ylab = "Deviance residuals"
+)
+abline(h = 0, col = "red", lty = 2)
+
+
+
+# Influence after accounting for venue and opponent rank
+plot(
+  cooks.distance(goals_rank_model),
+  type = "h",
+  xlab = "Match row number",
+  ylab = "Cook's distance"
+)
+
+# Lecturer's screening rule: n = 46, p = 3
+abline(h = 8 / (46 - 2 * 3), col = "red", lty = 2)
+
+# Clearly the match with 8 goals stands out again so we will exclude it and refit the model 
+
+# Sensitivity check only: exclude match 8 from the adjusted model
+goals_rank_without8 <- update(
+  goals_rank_model,
+  data = matches[-8, ]
+)
+
+# Compare expected-goal multipliers
+exp(cbind(
+  all_matches = coef(goals_rank_model),
+  without_match8 = coef(goals_rank_without8)
+))
+
+
+# Assess uncertainty after temporarily excluding match 8
+exp(confint.default(
+  goals_rank_without8,
+  parm = c("home_awayHome", "opponent_rank")
+))
+
+# Both sensitivity confidence intervals include 1, the value representing no association on the ratio scale 
+
+# Excluding match 8 reduces both estimated associations.
+# The home-to-away ratio becomes 1.71 (95% Wald CI: 0.97-2.98).
+# The multiplier per opponent-rank place becomes 1.034
+# (95% Wald CI: 0.993-1.077).
+# Both intervals include 1, showing that the evidence is sensitive
+# to this match. This does not establish an absence of association.
+# All 46 matches are retained in the main analysis.
+
+
+
+# Now we will assess. whether a venue-rank interaction is needed
+# The additive model assumes the same home-to-away ratio at every rank. An interaction relaxes that assumption
+
+# Allow the home-away association to vary with opponent rank
+goals_interaction_model <- glm(
+  goals_scored ~ home_away * opponent_rank,
+  family = poisson(link = "log"),
+  data = matches
+)
+
+# Compare the additive and interaction models using all 46 matches
+anova(goals_rank_model, goals_interaction_model, test = "Chisq")
+
+# Adding the venue-rank interaction did not significantly improve fit (FAIL to reject the H0:Binteraction = 0)
+# (likelihood-ratio statistic = 0.361, 1 df, p = 0.548).
+# We retain the simpler additive model, which assumes a constant
+# home-to-away expected-goals ratio across opponent ranks.
+
+
+
+# Therefore our conclusion becomes 
+# Expected goals were associated with venue and opponent rank. 
+# There was insufficient evidence that the home–away ratio varied by opponent rank, so the additive model was retained. 
+# However, the estimated associations and strength of evidence were sensitive to the eight-goal match.
+
+
+# ============================================================
+# Goals conceded: associations with venue and opponent rank
+# ============================================================
+
+# Compare observed average goals conceded at home and away
+aggregate(
+  goals_conceded ~ home_away,
+  data = matches,
+  FUN = mean
+)
+
+# Model goals conceded using venue only
+conceded_model <- glm(
+  goals_conceded ~ home_away,
+  family = poisson(link = "log"),
+  data = matches
+)
+
+summary(conceded_model)
+
+# Home-to-away ratio of expected goals conceded
+exp(coef(conceded_model)["home_awayHome"])
+
+# Approximate 95% Wald confidence interval
+exp(confint.default(
+  conceded_model,
+  parm = "home_awayHome"
+))
+
+# Expected goals conceded were estimated to be 48% lower at home
+# than away (home-to-away ratio = 0.52; 95% Wald CI: 0.27-1.02).
+# The interval includes 1, so there is insufficient evidence of
+# a venue association at the 5% level using this Wald interval.
+
+plot(
+  fitted(conceded_model),
+  residuals(conceded_model, type = "deviance"),
+  xlab = "Fitted expected goals conceded",
+  ylab = "Deviance residuals"
+)
+abline(h = 0, col = "red", lty = 2)
+
+# Cook's distance for the venue-only goals-conceded model
+plot(
+  cooks.distance(conceded_model),
+  type = "h",
+  xlab = "Match row number",
+  ylab = "Cook's distance"
+)
+
+# Lecturer's screening threshold: n = 46, p = 2
+abline(h = 8 / (46 - 2 * 2), col = "red", lty = 2)
+
+
+# No match exceeds the lecturer's Cook's-distance screening threshold.
+# This check does not flag any particularly influential observation
+# in the venue-only goals-conceded model.
+
+
+# Next we will check dispersion
+
+# Assess variation relative to the Poisson variance assumption
+conceded_pearson <- residuals(conceded_model, type = "pearson")
+
+conceded_dispersion <-
+  sum(conceded_pearson^2) / df.residual(conceded_model)
+
+conceded_dispersion
+
+# Pearson dispersion is 0.68, suggesting less variation than
+# assumed by the venue-only Poisson model (underdispersion).
+
+# Account for venue and opponent rank
+conceded_rank_model <- glm(
+  goals_conceded ~ home_away + opponent_rank,
+  family = poisson(link = "log"),
+  data = matches
+)
+
+summary(conceded_rank_model)
+
+# Does opponent rank improve fit after accounting for venue?
+anova(conceded_model, conceded_rank_model, test = "Chisq")
+
+# Adding opponent rank improved fit over the venue-only model
+# (likelihood-ratio statistic = 4.914, 1 df, p = 0.0266).
+# We retain rank alongside venue, subject to further model checks.
+# This does not establish improved prediction on new matches.
+
+
+# Expected-goal ratios and approximate 95% Wald intervals
+exp(coef(conceded_rank_model)[
+  c("home_awayHome", "opponent_rank")
+])
+
+exp(confint.default(
+  conceded_rank_model,
+  parm = c("home_awayHome", "opponent_rank")
+))
+
+# Check dispersion after accounting for venue and opponent rank
+conceded_rank_pearson <- residuals(
+  conceded_rank_model,
+  type = "pearson"
+)
+
+conceded_rank_dispersion <-
+  sum(conceded_rank_pearson^2) /
+  df.residual(conceded_rank_model)
+
+conceded_rank_dispersion
+
+# Adjusted Pearson dispersion is 0.575, suggesting underdispersion.
+# Poisson-based uncertainty estimates should be interpreted with
+# this variance mismatch in mind.
+
+plot(
+  fitted(conceded_rank_model),
+  residuals(conceded_rank_model, type = "deviance"),
+  xlab = "Fitted expected goals conceded",
+  ylab = "Deviance residuals"
+)
+abline(h = 0, col = "red", lty = 2)
+
+
+
+# Cook's distance after accounting for venue and opponent rank
+plot(
+  cooks.distance(conceded_rank_model),
+  type = "h",
+  ylim = c(0, max(0.22, cooks.distance(conceded_rank_model))),
+  xlab = "Match row number",
+  ylab = "Cook's distance"
+)
+
+# Screening threshold: n = 46, p = 3
+abline(h = 8 / (46 - 2 * 3), col = "red", lty = 2)
+
+
+
+# Allow a venue-rank interaction
+conceded_interaction_model <- glm(
+  goals_conceded ~ home_away * opponent_rank,
+  family = poisson(link = "log"),
+  data = matches
+)
+
+# Does the interaction improve fit over the additive model?
+anova(
+  conceded_rank_model,
+  conceded_interaction_model,
+  test = "Chisq"
+)
+
+# Adding the venue-rank interaction did not significantly improve fit
+# (likelihood-ratio statistic = 0.133, 1 df, p = 0.716).
+# We retain the additive model, which assumes a constant home-to-away
+# expected-goals-conceded ratio across opponent ranks.
+
+
+# Sensitivity check: allow dispersion to differ from 1
+conceded_quasi_model <- glm(
+  goals_conceded ~ home_away + opponent_rank,
+  family = quasipoisson(link = "log"),
+  data = matches
+)
+
+summary(conceded_quasi_model)
+
+# Quasi-Poisson ratios and approximate 95% t-based intervals
+terms <- c("home_awayHome", "opponent_rank")
+
+est <- coef(conceded_quasi_model)[terms]
+se <- sqrt(diag(vcov(conceded_quasi_model)))[terms]
+critical <- qt(0.975, df = df.residual(conceded_quasi_model))
+
+exp(cbind(
+  ratio = est,
+  lower_95 = est - critical * se,
+  upper_95 = est + critical * se
+))
+
+# Allowing for underdispersion leaves the estimated ratios unchanged
+# but produces narrower intervals.
+# Home-to-away ratio: 0.52 (approximate 95% t-based CI: 0.31-0.88).
+# Per-place rank ratio: 0.949 (CI: 0.916-0.985).
+# Evidence for the venue association depends on the variance assumption:
+# its interval includes 1 under Poisson but excludes 1 under quasi-Poisson.
+# These calculations still assume independent matches.
+
+
+# Fit the interaction model allowing dispersion to differ from 1
+conceded_quasi_interaction <- glm(
+  goals_conceded ~ home_away * opponent_rank,
+  family = quasipoisson(link = "log"),
+  data = matches
+)
+
+# Compare additive and interaction quasi-Poisson models
+anova(
+  conceded_quasi_model,
+  conceded_quasi_interaction,
+  test = "F"
+)
+
+
+# The quasi-Poisson F-test does not support adding the interaction
+# (F = 0.229, 1 and 42 df, p = 0.635).
+# The additive form remains our preferred simpler model.
+
+
+# Venue-only model with estimated dispersion
+conceded_quasi_venue <- glm(
+  goals_conceded ~ home_away,
+  family = quasipoisson(link = "log"),
+  data = matches
+)
+
+# Does adding rank improve fit under quasi-Poisson?
+anova(
+  conceded_quasi_venue,
+  conceded_quasi_model,
+  test = "F"
+)
+
+
+# Adding rank improves fit under the quasi-Poisson approach
+# (F = 8.547, 1 and 43 df, p = 0.0055).
+# Both Poisson and quasi-Poisson comparisons support retaining rank.
+
+
+# ============================================================
+# Combined results: goals scored and goals conceded
+# Ratios compare Home with Away, or a one-place increase in rank.
+# Each association adjusts for the other predictor.
+# ============================================================
+
+ratio_summary <- function(model, outcome, approach, use_t = FALSE) {
+  
+  terms <- c("home_awayHome", "opponent_rank")
+  estimates <- coef(model)[terms]
+  standard_errors <- sqrt(diag(vcov(model)))[terms]
+  
+  critical <- if (use_t) {
+    qt(0.975, df = df.residual(model))
+  } else {
+    qnorm(0.975)
+  }
+  
+  data.frame(
+    outcome = outcome,
+    approach = approach,
+    comparison = c("Home versus Away", "Per additional rank place"),
+    ratio = exp(estimates),
+    lower_95 = exp(estimates - critical * standard_errors),
+    upper_95 = exp(estimates + critical * standard_errors),
+    row.names = NULL
+  )
+}
+
+q2_results <- rbind(
+  ratio_summary(
+    goals_rank_model, "Goals scored", "Poisson"
+  ),
+  ratio_summary(
+    conceded_rank_model, "Goals conceded", "Poisson"
+  ),
+  ratio_summary(
+    conceded_quasi_model, "Goals conceded",
+    "Quasi-Poisson sensitivity", use_t = TRUE
+  )
+)
+
+# Round only the displayed results
+q2_results_display <- q2_results
+q2_results_display[c("ratio", "lower_95", "upper_95")] <-
+  round(q2_results_display[c("ratio", "lower_95", "upper_95")], 3)
+
+print(q2_results_display, row.names = FALSE)
+
+
+# ============================================================
+# Observed goals and fitted expected counts by rank and venue
+# ============================================================
+
+prediction_data <- expand.grid(
+  opponent_rank = seq(
+    min(matches$opponent_rank),
+    max(matches$opponent_rank),
+    length.out = 100
+  ),
+  home_away = levels(matches$home_away)
+)
+
+prediction_data$scored <- predict(
+  goals_rank_model,
+  newdata = prediction_data,
+  type = "response"
+)
+
+prediction_data$conceded <- predict(
+  conceded_rank_model,
+  newdata = prediction_data,
+  type = "response"
+)
+
+old_par <- par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
+
+for (response in c("goals_scored", "goals_conceded")) {
+  
+  prediction_column <- if (response == "goals_scored") {
+    "scored"
+  } else {
+    "conceded"
+  }
+  
+  label <- if (response == "goals_scored") {
+    "Goals scored"
+  } else {
+    "Goals conceded"
+  }
+  
+  plot(
+    matches$opponent_rank,
+    matches[[response]],
+    col = ifelse(matches$home_away == "Home", "blue", "darkorange"),
+    pch = ifelse(matches$home_away == "Home", 16, 17),
+    xlab = "Opponent rank (larger = lower-ranked)",
+    ylab = label,
+    main = label,
+    ylim = range(c(
+      0,
+      matches[[response]],
+      prediction_data[[prediction_column]]
+    ))
+  )
+  
+  for (venue in c("Away", "Home")) {
+    selected <- prediction_data$home_away == venue
+    
+    lines(
+      prediction_data$opponent_rank[selected],
+      prediction_data[[prediction_column]][selected],
+      col = if (venue == "Home") "blue" else "darkorange",
+      lty = if (venue == "Home") 1 else 2,
+      lwd = 2
+    )
+  }
+  
+  legend(
+    "topleft",
+    legend = c("Home", "Away"),
+    col = c("blue", "darkorange"),
+    pch = c(16, 17),
+    lty = c(1, 2),
+    bty = "n"
+  )
+}
+
+par(old_par)
+
+# ============================================================
+# Q2 CONCLUSIONS: VENUE, OPPONENT RANK AND GOALS
+# ============================================================
+
+# APPROACH
+# Separate Poisson GLMs with log links were fitted to goals scored
+# and goals conceded across all 46 fixtures. The additive models
+# included venue and opponent rank. Rank was treated numerically,
+# assuming a constant multiplicative change per additional place.
+# The models assume independent fixtures.
+
+# GOALS SCORED
+# Ashford averaged 1.74 goals at home and 0.87 away.
+# After adjusting for rank, the home-to-away expected-goals ratio
+# was 2.00 (approximate 95% Wald CI: 1.17-3.42).
+# At the same venue, each one-place increase in opponent rank
+# was associated with approximately 5.6% higher expected goals.
+#
+# Adding rank improved fit over venue alone
+# (likelihood-ratio statistic = 8.26, 1 df, p = 0.004).
+# Adding a venue-rank interaction did not provide sufficient
+# improvement (statistic = 0.361, 1 df, p = 0.548).
+# We therefore retained the additive form.
+#
+# Adjusted Pearson dispersion was approximately 0.99, showing
+# no obvious extra-Poisson variation by this check.
+# However, the eight-goal match was influential.
+# Temporarily excluding it reduced the adjusted home-to-away
+# ratio to 1.71 (95% Wald CI: 0.97-2.98) and the per-place rank
+# ratio to 1.034 (95% Wald CI: 0.993-1.077).
+# Both sensitivity intervals included 1. The estimated directions
+# remained the same, but the evidence was sensitive to this match.
+# All fixtures were retained in the main analysis.
+
+# GOALS CONCEDED
+# Ashford averaged 0.57 goals conceded at home and 1.09 away.
+# After adjusting for rank, the home-to-away expected-goals-conceded
+# ratio was 0.52, corresponding to an estimated 48% fewer at home.
+# Its Poisson 95% Wald CI was 0.27-1.02, including 1.
+#
+# At the same venue, each one-place increase in opponent rank
+# was associated with approximately 5.1% fewer expected goals
+# conceded (ratio = 0.949; 95% Wald CI: 0.906-0.995).
+# Adding rank improved fit under Poisson
+# (likelihood-ratio statistic = 4.914, 1 df, p = 0.0266).
+# The interaction was not supported (p = 0.716).
+#
+# Adjusted Pearson dispersion was 0.575, suggesting underdispersion.
+# No fixture exceeded the Cook's-distance screening threshold.
+#
+# A quasi-Poisson sensitivity analysis allowed dispersion to differ
+# from 1. The estimated ratios were unchanged, but intervals narrowed:
+# home-to-away ratio = 0.52 (approximate 95% t-based CI: 0.31-0.88);
+# per-place rank ratio = 0.949 (CI: 0.916-0.985).
+# Rank remained supported (F = 8.547, 1 and 43 df, p = 0.0055).
+# The interaction remained unsupported (p = 0.635).
+# Evidence for the venue association therefore depends on the
+# variance assumption. Quasi-Poisson was not selected simply
+# because it produced smaller p-values.
+
+# OVERALL ANSWER AND LIMITATIONS
+# The fitted models suggest higher scoring and lower conceding
+# at home and against lower-ranked opponents.
+# There was insufficient evidence for venue-rank interactions.
+# Scoring results were sensitive to the eight-goal match, while
+# conceding inference was sensitive to the variance assumption.
+#
+# These are observational associations, not established causal effects.
+# Final opponent rank is a retrospective measure of opposition strength.
+# Fixtures against the same opponent may be related, which is not
+# accounted for by these models. Dispersion checks do not establish
+# independence or adequate fit on their own.
+# Predictive performance on new matches was not assessed.
 
 
 
