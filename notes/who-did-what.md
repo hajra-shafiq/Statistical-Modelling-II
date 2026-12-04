@@ -54,6 +54,7 @@ differences or the characteristics of their players?*
 | Task | Name | Link |
 |------|------|------|
 | Code | Hajra | [Question C Code](../scripts/Question_C_Code.R) |
+| Analysis | Hajra | [Question C Code](../scripts/Hajra_Question_C_Code.R) |
 | Code | Atishaya | |
 | Final draft | Atishaya and Hajra | |
 
