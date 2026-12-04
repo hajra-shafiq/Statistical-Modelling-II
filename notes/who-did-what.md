@@ -9,7 +9,7 @@ notes or commit that shows it. This includes checking results and writing.
 | 16 Nov 2026 | Nathan | Compared Poisson models for Ashford's goals, with and without opponent rank, and checked model fit and sensitivity to the eight-goal match. | Week 5 – Poisson regression | [Goals script](../scripts/02_goals_analysis.R) |
 | 19 Oct 2026 | Hussain |  | Week 2 – Introduction to generalised linear models |  |
 | 26 Oct 2026 | Rafael |  | Week 3 – Binomial regression |  |
-| 16 Nov 2026 | Hajra |  | Week 6 – Models for contingency tables I |  |
+| 16 Nov 2026 | Hajra | Tested associations between injury, position and training load using chi-squared tests and log-linear models | Week 6 – Models for contingency tables I | [Contingency tables script](../scripts/Week%206%20R.code)   |
 | 30 Nov 2026 | Atishaya |  | Week 8 – Models for contingency tables II |  |
 | 3 Dec 2026 | Rafael |  | Week 9 – Some specialised models |  |
 | 9 Dec 2026 | Hajra |  | Week 10 – Generalised linear mixed models |  |
