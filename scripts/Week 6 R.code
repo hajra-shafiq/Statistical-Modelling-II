@@ -1,0 +1,167 @@
+#Week 6 - Models for contingency tables
+#League players: injury, position and training load
+
+#opens a window so you can select league_players.csv
+league <- read.csv(file.choose())
+str(league)
+summary(league)
+
+#turn the variables of interest into factors
+league$position <- factor(league$position)
+league$injured  <- factor(league$injured, levels = c(0, 1), labels = c("No", "Yes"))
+#training load (1-5) grouped into three levels so that no cell is too small
+league$load <- cut(league$training_load, breaks = c(0, 2, 3, 5),
+                   labels = c("Low", "Medium", "High"))
+#previous injuries (0-4) grouped into 0, 1 and 2+
+league$prev <- cut(league$prev_injuries, breaks = c(-1, 0, 1, 4),
+                   labels = c("0", "1", "2+"))
+
+
+#Two-way table: chi-squared test of association
+#rows are position, columns are injured
+pos.tab <- table(Position = league$position, Injured = league$injured)
+pos.tab
+addmargins(pos.tab)
+
+#no continuity correction, to match the hand calculation
+chisq.test(pos.tab, correct = FALSE)
+
+#expected counts e_ij = n_i+ n_+j / n
+e <- outer(rowSums(pos.tab), colSums(pos.tab)) / sum(pos.tab)
+e
+
+#hand calculation of X^2 and its p-value on (r-1)(c-1) df
+X2 <- sum((pos.tab - e)^2 / e)
+X2
+1 - pchisq(X2, (nrow(pos.tab) - 1) * (ncol(pos.tab) - 1))
+
+#same test for the other candidate predictors of injury
+for (v in c("load", "prev")) {
+  print(chisq.test(table(league[[v]], league$injured), correct = FALSE))
+}
+
+
+#Connection between logistic and log-linear models
+#2x2 table: high training load (4 or 5) against injured
+league$highload <- factor(ifelse(league$training_load >= 4, "High", "NotHigh"),
+                          levels = c("NotHigh", "High"))
+hl.tab <- table(HighLoad = league$highload, Injured = league$injured)
+hl.tab
+
+#1. Fixed row totals (prospective): does training load predict injury?
+LoadProsp.data <- data.frame(Y = hl.tab[, "Yes"], N = hl.tab[, "No"],
+                             HighLoad = rownames(hl.tab))
+LoadProsp.data$HighLoad <- factor(LoadProsp.data$HighLoad, levels = c("NotHigh", "High"))
+LoadProsp.glm <- glm(cbind(Y, N) ~ HighLoad, family = binomial, data = LoadProsp.data)
+summary(LoadProsp.glm)
+
+#2. Fixed column totals (retrospective): does injury predict training load?
+LoadRetro.data <- data.frame(High = hl.tab["High", ], NotHigh = hl.tab["NotHigh", ],
+                             Injured = colnames(hl.tab))
+LoadRetro.data$Injured <- factor(LoadRetro.data$Injured, levels = c("No", "Yes"))
+LoadRetro.glm <- glm(cbind(High, NotHigh) ~ Injured, family = binomial, data = LoadRetro.data)
+summary(LoadRetro.glm)
+
+#3. No constraints on the totals: Poisson log-linear model
+#the interaction term gives the same odds ratio
+LoadPoiss.data <- as.data.frame(hl.tab, responseName = "freq")
+LoadPoiss.glm <- glm(freq ~ HighLoad * Injured, family = poisson, data = LoadPoiss.data)
+summary(LoadPoiss.glm)
+
+#all three give the same odds ratio, which is also the cross-product ratio
+exp(coef(LoadProsp.glm)["HighLoadHigh"])
+exp(coef(LoadRetro.glm)["InjuredYes"])
+exp(coef(LoadPoiss.glm)["HighLoadHigh:InjuredYes"])
+(hl.tab["High", "Yes"] * hl.tab["NotHigh", "No"]) /
+  (hl.tab["High", "No"] * hl.tab["NotHigh", "Yes"])
+
+
+#Position, training load and injury: a three-way table
+league.tab <- xtabs(~ position + load + injured, data = league)
+league.tab
+ftable(league.tab)
+
+#data in long form, one row per cell
+league.pois <- as.data.frame(league.tab, responseName = "freq")
+league.pois
+
+#log-linear model: saturated model, add all terms sequentially
+league.loglin <- glm(freq ~ position * load * injured,
+                     family = poisson, data = league.pois)
+anova(league.loglin, test = "Chisq")
+
+#model with no three-way interaction (all 2-way interactions kept)
+league.no3 <- glm(freq ~ position * load + position * injured + load * injured,
+                  family = poisson, data = league.pois)
+#do we need the 3-way interaction? (the deviance of this model tests it)
+league.no3$deviance
+league.no3$df.residual
+1 - pchisq(league.no3$deviance, league.no3$df.residual)
+
+#can we drop any 2-way interaction?
+drop1(league.no3, test = "Chisq")
+
+#sub-models: conditional independence
+#injured and load independent given position
+league.ci1 <- glm(freq ~ position * load + position * injured,
+                  family = poisson, data = league.pois)
+1 - pchisq(league.ci1$deviance, league.ci1$df.residual)
+
+#injured and position independent given load
+league.ci2 <- glm(freq ~ position * load + load * injured,
+                  family = poisson, data = league.pois)
+1 - pchisq(league.ci2$deviance, league.ci2$df.residual)
+
+#position and load independent given injured
+league.ci3 <- glm(freq ~ position * injured + load * injured,
+                  family = poisson, data = league.pois)
+1 - pchisq(league.ci3$deviance, league.ci3$df.residual)
+
+#partial independence: injured independent of (position, load) jointly
+league.pi <- glm(freq ~ position * load + injured,
+                 family = poisson, data = league.pois)
+1 - pchisq(league.pi$deviance, league.pi$df.residual)
+
+#complete independence between all three variables
+league.ci <- glm(freq ~ position + load + injured,
+                 family = poisson, data = league.pois)
+1 - pchisq(league.ci$deviance, league.ci$df.residual)
+
+#compare the nested models directly
+anova(league.ci1, league.no3, test = "Chisq")
+anova(league.ci2, league.no3, test = "Chisq")
+AIC(league.no3, league.ci1, league.ci2, league.ci3, league.pi, league.ci)
+
+#estimates for the model with no three-way interaction
+summary(league.no3)
+
+#observed and fitted values for this model
+cbind(league.pois, fitted = round(fitted(league.no3), 1))
+
+
+#An alternative model
+#the previous analysis treats each variable equally
+#alternatively, treat injured as a response and position and load as explanatory
+league.data <- data.frame(
+  position = league.pois$position[league.pois$injured == "No"],
+  load     = league.pois$load[league.pois$injured == "No"],
+  No       = league.pois$freq[league.pois$injured == "No"],
+  Yes      = league.pois$freq[league.pois$injured == "Yes"])
+league.data
+
+#analysis of deviance for the saturated logistic model
+anova(glm(cbind(Yes, No) ~ position * load, family = binomial, data = league.data),
+      test = "Chisq")
+
+#model with only main effects
+league.bin <- glm(cbind(Yes, No) ~ position + load,
+                  family = binomial, data = league.data)
+summary(league.bin)
+
+#the estimates are the same as the injured interactions in the log-linear model
+#(the intercept corresponds to the main effect of injured)
+cbind(logistic = coef(league.bin),
+      loglinear = coef(league.no3)[grep("injuredYes", names(coef(league.no3)))])
+
+#odds ratios with Wald confidence intervals
+exp(cbind(OR = coef(league.bin), confint.default(league.bin)))

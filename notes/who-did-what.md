@@ -14,7 +14,7 @@ analysis, checking results, writing and coordination.
 | 3–4 Dec 2026 | Nathan | Extended the analysis to goals conceded, assessed interactions, dispersion and influence, investigated quasi-Poisson sensitivity, and organised reproducible Q2 code, a results table and a figure. | Weeks 3–5 – Inference, diagnostics and count models | [Q2 analysis](../scripts/Q2_Goals_Analysis.R) |
 | 19 Oct 2026 | Hussain | | Week 2 – Introduction to generalised linear models | |
 | 26 Oct 2026 | Rafael | | Week 3 – Binomial regression | |
-| 16 Nov 2026 | Hajra | | Week 6 – Models for contingency tables I | |
+| 16 Nov 2026 | Hajra | Tested associations between injury, position and training load using chi-squared tests and log-linear models | Week 6 – Models for contingency tables I | [Contingency tables script](../scripts/Week%206%20R.code)   |
 | 30 Nov 2026 | Atishaya | | Week 8 – Models for contingency tables II | |
 | 3 Dec 2026 | Rafael | | Week 9 – Some specialised models | |
 
