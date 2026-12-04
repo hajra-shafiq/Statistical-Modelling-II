@@ -13,3 +13,26 @@ notes or commit that shows it. This includes checking results and writing.
 | 30 Nov 2026 | Atishaya |  | Week 8 – Models for contingency tables II |  |
 | 3 Dec 2026 | Rafael |  | Week 9 – Some specialised models |  |
 | 9 Dec 2026 | Hajra |  | Week 10 – Generalised linear mixed models |  |
+
+## Individual Question Contributions
+
+### Question 1
+
+| Task | Name | Link |
+|------|------|------|
+| Code | Hussain | |
+| Final draft | Hussain | |
+
+### Question 2
+
+| Task | Name | Link |
+|------|------|------|
+| Code | Rafael and Nathan | |
+| Final draft | Rafael and Nathan | |
+
+### Question 3
+
+| Task | Name | Link |
+|------|------|------|
+| Code | Atishaya and Hajra | |
+| Final draft | Atishaya and Hajra | |
