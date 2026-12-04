@@ -16,21 +16,27 @@ notes or commit that shows it. This includes checking results and writing.
 
 ## Individual Question Contributions
 
-### Question 1
+### Question A – Player Injuries in the Midland Premier League
+
+*Which player characteristics are useful for predicting whether a player gets injured during the season?*
 
 | Task | Name | Link |
 |------|------|------|
 | Code | Hussain | |
 | Final draft | Hussain | |
 
-### Question 2
+### Question B – Ashford United Goals
+
+*Do home advantage and the strength of the opponent help explain how many goals Ashford score?*
 
 | Task | Name | Link |
 |------|------|------|
 | Code | Rafael and Nathan | |
 | Final draft | Rafael and Nathan | |
 
-### Question 3
+### Question C – Does the Club Matter?
+
+*Do differences in injury rates between clubs reflect the clubs themselves or the characteristics of their players?*
 
 | Task | Name | Link |
 |------|------|------|
