@@ -2,9 +2,14 @@
 
 Each group member can add their completed work and link to the script,
 notes or commit that shows it. This includes checking results and writing.
-
 | Date | Name | Contribution | Relevant Week | Link |
 |------|------|--------------|---------------|------|
-| 20 Oct 2026 | Nathan James Marshall | Organised the raw data, set up the RStudio project and wrote the setup guide for the group. | Project setup | [README](../README.md) |
-| 20 Oct 2026 | Nathan James Marshall | Explored BMI by age and playing position, fitted preliminary linear models and checked their assumptions. | Weeks 1 and 4 – Normal linear regression; Residuals and diagnostics | [BMI script](../scripts/01_bmi_exploration.R) |
-| 16 Nov 2026 | Nathan James Marshall | Compared Poisson models for Ashford's goals, with and without opponent rank, and checked model fit and sensitivity to the eight-goal match. | Week 5 – Poisson regression | [Goals script](../scripts/02_goals_analysis.R) |
+|  | Nathan James Marshall | Organised the raw data, set up the RStudio project and wrote the setup guide for the group. | Project setup | [README](../README.md) |
+|  | Nathan James Marshall | Explored BMI by age and playing position, fitted preliminary linear models and checked their assumptions. | Weeks 1 and 4 – Normal linear regression; Residuals and diagnostics | [BMI script](../scripts/01_bmi_exploration.R) |
+|  | Nathan James Marshall | Compared Poisson models for Ashford's goals, with and without opponent rank, and checked model fit and sensitivity to the eight-goal match. | Week 5 – Poisson regression | [Goals script](../scripts/02_goals_analysis.R) |
+|  | Hussain |  | Week 2 – Introduction to generalised linear models |  |
+|  | Rafael |  | Week 3 – Binomial regression |  |
+|  | Hajra |  | Week 6 – Models for contingency tables I |  |
+|  | Atishaya |  | Week 8 – Models for contingency tables II |  |
+|  | Rafael |  | Week 9 – Some specialised models |  |
+|  | Hajra |  | Week 10 – Generalised linear mixed models |  |
