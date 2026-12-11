@@ -1,0 +1,122 @@
+#MTH6134 Practice Report, Question C: Does the club matter?
+#league_players.csv: 620 players in 24 clubs, response injured (1 = yes, 0 = no)
+
+library(lme4)
+players <- read.csv("league_players.csv", stringsAsFactors = TRUE)
+str(players)
+
+#1. Club structure
+
+#injury proportion by club (proportions, as clubs differ in size)
+club.prop <- tapply(players$injured, players$team, mean)
+round(sort(club.prop), 3)
+mean(players$injured)
+
+#Figure 1: injury proportion by club, dashed line is the league proportion
+ord <- order(club.prop)
+plot(1:24, club.prop[ord], type = "h", lwd = 4, axes = F, ylim = c(0, 0.5),
+     xlab = "", ylab = "Proportion of players injured")
+axis(1, at = 1:24, labels = names(club.prop)[ord], las = 2, cex.axis = 0.6)
+axis(2)
+abline(h = mean(players$injured), lty = 2)
+
+#chi-squared test of independence (as for the Jamaican lizards)
+#H0: injury is independent of club
+club.tab <- table(players$team, players$injured)
+club.chisq <- chisq.test(club.tab, correct = FALSE)
+club.chisq
+
+#expected counts: are they at least 5?
+round(club.chisq$expected, 2)
+sum(club.chisq$expected < 5)
+
+#do clubs with high injury rates have riskier players?
+club.means <- aggregate(cbind(age, training_load, prev_injuries) ~ team,
+                        data = players, mean)
+round(cor(club.prop, club.means[, -1]), 2)
+
+#Figure 2: club injury proportion against club average training load
+plot(club.means$training_load, club.prop,
+     xlab = "Club average training load", ylab = "Club injury proportion")
+
+#2. Player model without club (starting point, from Question A)
+fit.full <- glm(injured ~ position + age + minutes_played + training_load +
+                  prev_injuries + bmi, family = binomial, data = players)
+fit.glm <- glm(injured ~ age + training_load + prev_injuries,
+               family = binomial, data = players)
+
+#H0: position, minutes played and bmi are not needed
+anova(fit.glm, fit.full, test = "Chisq")
+summary(fit.glm)
+
+#diagnostics: binary data, so use residual plots and Cook's distance
+plot(fitted(fit.glm), rstandard(fit.glm),
+     xlab = "Fitted probability", ylab = "Standardised deviance residuals")
+plot(cooks.distance(fit.glm), type = "h", ylab = "Cook's distance")
+
+#3. Club as a fixed factor
+fit.fixed <- glm(injured ~ age + training_load + prev_injuries + team,
+                 family = binomial, data = players)
+
+#H0: all 23 club coefficients are zero
+anova(fit.glm, fit.fixed, test = "Chisq")
+
+#4. Club as a random intercept
+#logit(pi_ij) = beta0 + beta1*age_ij + beta2*load_ij + beta3*prev_ij + b_i
+#b_i ~ N(0, sigma_b^2), club i = 1,...,24, player j within club
+fit.glmer <- glmer(injured ~ age + training_load + prev_injuries + (1 | team),
+                   family = binomial, data = players)
+summary(fit.glmer)
+
+#H0: sigma_b^2 = 0 is on the boundary, so the chi-squared(1) p-value is halved
+#(if the statistic is 0, the p-value is 1)
+anova(fit.glmer, fit.glm)
+Lambda <- max(0, as.numeric(2 * (logLik(fit.glmer) - logLik(fit.glm))))
+Lambda
+ifelse(Lambda > 0, 0.5 * (1 - pchisq(Lambda, 1)), 1)
+
+#club random intercept with no player characteristics (like the rail model)
+fit.null <- glm(injured ~ 1, family = binomial, data = players)
+fit.glmer0 <- glmer(injured ~ 1 + (1 | team), family = binomial, data = players)
+summary(fit.glmer0)
+anova(fit.glmer0, fit.null)
+Lambda0 <- max(0, as.numeric(2 * (logLik(fit.glmer0) - logLik(fit.null))))
+0.5 * (1 - pchisq(Lambda0, 1))
+
+#5. Do the player effects change once club is allowed for?
+round(cbind(glm = coef(fit.glm), fixed = coef(fit.fixed)[1:4],
+            glmer = fixef(fit.glmer)), 3)
+round(cbind(glm = sqrt(diag(vcov(fit.glm))), fixed = sqrt(diag(vcov(fit.fixed)))[1:4],
+            glmer = sqrt(diag(vcov(fit.glmer)))), 3)
+
+#odds ratios with 95% asymptotic confidence intervals (as in Week 3)
+b <- fixef(fit.glmer)
+se <- sqrt(diag(vcov(fit.glmer)))
+round(exp(cbind(OR = b, lower = b - qnorm(0.975) * se, upper = b + qnorm(0.975) * se)), 3)
+
+#6. Between-club spread, BLUPs and shrinkage
+#between-club SD, and odds ratio for a club one SD above an average club
+sigma.b0 <- sqrt(VarCorr(fit.glmer0)$team[1])
+sigma.b <- sqrt(VarCorr(fit.glmer)$team[1])
+round(c(sigma.b0, exp(sigma.b0), sigma.b, exp(sigma.b)), 3)
+
+#BLUPs: all zero once player characteristics are in, so use the club-only model
+round(ranef(fit.glmer)$team[, 1], 3)
+blups <- ranef(fit.glmer0)$team[, 1]
+
+#Figure 3: Q-Q plot of the BLUPs (as in the Orthodont example)
+qqnorm(blups); qqline(blups)
+
+#shrinkage: BLUPs against centred club estimates from a fixed-factor model
+fit.fixed0 <- glm(injured ~ team, family = binomial, data = players)
+fixed.club <- c(0, coef(fit.fixed0)[-1])
+names(fixed.club) <- levels(players$team)
+fixed.club <- fixed.club - mean(fixed.club)
+round(cbind(fixed = fixed.club, blup = blups, prop = club.prop), 3)
+c(sd(fixed.club), sd(blups))
+
+#Figure 4: BLUPs against fixed-factor estimates, dashed line y = x (no shrinkage)
+plot(fixed.club, blups, xlim = c(-2, 2), ylim = c(-2, 2),
+     xlab = "Fixed-factor club estimate (log odds)", ylab = "BLUP (log odds)")
+abline(0, 1, lty = 2)
+abline(h = 0, lty = 3)
