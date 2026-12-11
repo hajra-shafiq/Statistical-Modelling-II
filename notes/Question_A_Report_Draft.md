@@ -1,6 +1,6 @@
 # Question A — Player characteristics and injury
 
-**Working exemplar for review and integration, not a final submission.** Suggested compact section, approximately one page depending on layout. Use the group’s agreed figure numbering and page budget.
+**Working draft for review, not a final submission.** Suggested compact section, approximately one page depending on layout. Use the group’s agreed figure numbering and page budget.
 
 Of 620 players across 24 clubs, 115 (18.5%) experienced an injury. Injury proportions increased from 10.8% among players with no previous injuries to 42.9% among those with four. The observed rate was also higher at training loads 4–5 than at loads 2–3. These comparisons motivate adjusting for multiple player characteristics rather than attributing crude differences to individual variables.
 
