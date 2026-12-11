@@ -1,0 +1,13 @@
+"comparison","reduced","larger","LR","df","p","AIC_reduced","AIC_larger"
+"Overall","1","age+training_load+prev_injuries",55.4439163942791,3,5.52083654019229e-12,596.713749676869,547.26983328259
+"Extra predictors jointly","age+training_load+prev_injuries","age+training_load+prev_injuries +position+bmi+minutes_played",3.04581744641791,5,0.692922095666771,547.26983328259,554.224015836172
+"Age","training_load+prev_injuries","age+training_load+prev_injuries",13.5327557319263,1,0.000234435558453279,558.802589014516,547.26983328259
+"Training load","age+prev_injuries","age+training_load+prev_injuries",8.59074809131539,1,0.00337875176547606,553.860581373905,547.26983328259
+"Previous injuries","age+training_load","age+training_load+prev_injuries",31.4816650415523,1,2.01332393226108e-08,576.751498324142,547.26983328259
+"Training load as factor","age+training_load+prev_injuries","age+factor(training_load)+prev_injuries",4.18980518815704,3,0.241684563215643,547.26983328259,549.080028094433
+"Previous injuries as factor","age+training_load+prev_injuries","age+training_load+factor(prev_injuries)",0.752819642291115,3,0.860715387307742,547.26983328259,552.517013640299
+"Age curvature","age+training_load+prev_injuries","age+training_load+prev_injuries +I(age^2)",0.707833388842573,1,0.400164013928125,547.26983328259,548.561999893747
+"Age x previous injuries","age+training_load+prev_injuries","age+training_load+prev_injuries +age:prev_injuries",0.0771643666555519,1,0.781177599315002,547.26983328259,549.192668915935
+"Position","age+training_load+prev_injuries","age+training_load+prev_injuries +position",2.74124935901193,3,0.433262850486203,547.26983328259,550.528583923578
+"BMI","age+training_load+prev_injuries","age+training_load+prev_injuries +bmi",0.412102909683767,1,0.520904076695366,547.26983328259,548.857730372906
+"Minutes","age+training_load+prev_injuries","age+training_load+prev_injuries +minutes_played",0.297799339829112,1,0.585265337393427,547.26983328259,548.972033942761

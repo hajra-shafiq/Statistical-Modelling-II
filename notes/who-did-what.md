@@ -17,7 +17,7 @@ analysis, checking results, writing and coordination.
 | 16 Nov 2026 | Hajra Shafiq | Tested associations between injury, position and training load using chi-squared tests and log-linear models | Week 6 – Models for contingency tables I | [Contingency tables script](../scripts/Week%206%20R.code)   |
 | 30 Nov 2026 | Atishaya Jain | | Week 8 – Models for contingency tables II | |
 | 3 Dec 2026 | Rafael Maliq Leong Kwan Wai | | Week 9 – Some specialised models | |
-| 3-4 Dec 2026 | Hussain Said Abbas Al-Moussawi | | Question 1 Analysis | |
+| 3-4 Dec 2026 | Hussain Said Abbas Al-Moussawi | Examined injury patterns across player characteristics, fitted and compared binomial logistic regression models, checked diagnostics and calibration, and interpreted odds ratios and predicted probabilities. | Question A – Player injury analysis (Weeks 1–4) | [R script](../scripts/Question_A_Code.R), [Technical analysis](Question_A_Technical.md), [Report section](Question_A_Report_Draft.md), [Outputs](../outputs/question_A/) |
 | 3-4 Dec 2026 | Rafael Maliq Leong Kwan Wai | | Question 2 Analysis | |
 | 3-4 Dec 2026 | Hajra Shafiq | Analysed injury rates across clubs, investigated player risk factors, fitted logistic regression models and assessed model performance. | Question 3 Analysis | [Question C Code](../scripts/Question_C_Code.R)  |
 | 3-4 Dec 2026 | Atishaya Jain | Explored injury patterns across clubs, identified key player risk factors, and developed and evaluated logistic regression models. | Question 3 Analysis |[Question C Code](../scripts/Atishaya_QuestionCcode)|
@@ -36,7 +36,7 @@ gets injured during the season?*
 
 | Task | Name | Link |
 |------|------|------|
-| Code | Hussain Said Abbas Al-Moussawi | |
+| Code | Hussain Said Abbas Al-Moussawi | [Question A R code](../scripts/Question_A_Code.R), [Technical statistical analysis](Question_A_Technical.md), [Supporting outputs](../outputs/question_A/) |
 | Final draft | Hussain Said Abbas Al-Moussawi | |
 
 ### Question B – Ashford United Goals
