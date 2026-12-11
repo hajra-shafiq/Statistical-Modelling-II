@@ -19,7 +19,7 @@ analysis, checking results, writing and coordination.
 | 3 Dec 2026 | Rafael Maliq Leong Kwan Wai | | Week 9 – Some specialised models | |
 | 3-4 Dec 2026 | Hussain Said Abbas Al-Moussawi | | Question 1 Analysis | |
 | 3-4 Dec 2026 | Rafael Maliq Leong Kwan Wai | | Question 2 Analysis | |
-| 3-4 Dec 2026 | Hajra Shafiq | | Question 3 Analysis | |
+| 3-4 Dec 2026 | Hajra Shafiq | | Question 3 Analysis | [Question C Code](../scripts/Question_C_Code.R)  |
 | 3-4 Dec 2026 | Atishaya Jain | | Question 3 Analysis | |
 | 4 Dec 2026 | Hajra Shafiq | Used mixed models to look at differences in playing time between teams and whether training load affected players' minutes differently across teams. | Week 10 – Generalised linear mixed models | [Week 10 Analysis](../scripts/Week_10_Analysis.R) |
 
