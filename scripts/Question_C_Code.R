@@ -1,5 +1,5 @@
 #Import player data
-players<- read.csv(file.choose())
+players<- read.csv("data/raw/league_players.csv")
 #Inspect data 
 head(players)
 str(players)
@@ -58,6 +58,7 @@ round(cor(club.chars[,-1]),2)
 #plot club characteristics against injury rates 
 par(mfrow=c(1,3))
 plot(club.chars$age,club.chars$injury.rate, xlab="Mean age", ylab="Injury rate", pch=19)
+
 plot(club.chars$training_load,club.chars$injury.rate, xlab="Mean training load", ylab="Injury rate", pch=19)
 plot(club.chars$prev_injuries,club.chars$injury.rate, xlab="Mean previous injuries", ylab="Injury rate", pch=19)
 par(mfrow=c(1,1))
