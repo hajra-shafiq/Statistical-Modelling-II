@@ -47,7 +47,7 @@ expected goals scored and conceded?*
 | Task | Name | Link |
 |------|------|------|
 | Code – Nathan's analysis | Nathan James Marshall  | [Q2 analysis](../scripts/Q2_Goals_Analysis.R) |
-| Code – Rafael's contribution | Rafael Maliq Leong Kwan Wai  | |
+| Code – Rafael's contribution | Rafael Maliq Leong Kwan Wai  | [Question 2 Analysis](../scripts/Rafael_Q2Code.R)|
 | Final draft | Rafael and Nathan | |
 
 ### Question C – Does the Club Matter?
