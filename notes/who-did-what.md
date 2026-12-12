@@ -59,7 +59,7 @@ differences or the characteristics of their players?*
 
 | Task | Name | Link |
 |------|------|------|
-| Code | Hajra Shafiq | [Question C Code](../scripts/Question_C_Code.R)|[Question C Analysis](../scripts/Question_C_Analysis.md)  |
+| Code | Hajra Shafiq | [Question C Code](../scripts/Question_C_Code.R), [Question C Analysis](../scripts/Question_C_Analysis.md)  |
 | Code | Atishaya Jain |[Question C Code](../scripts/Atishaya_QuestionCcode) |
 | Final draft | Atishaya and Hajra | |
 
