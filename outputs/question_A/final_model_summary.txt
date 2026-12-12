@@ -1,0 +1,22 @@
+
+Call:
+glm(formula = as.formula(paste("injured ~", form)), family = binomial(link = "logit"), 
+    data = data)
+
+Coefficients:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   -5.78861    0.85889  -6.740 1.59e-11 ***
+age            0.10533    0.02908   3.622 0.000292 ***
+training_load  0.32005    0.11028   2.902 0.003705 ** 
+prev_injuries  0.51129    0.09112   5.611 2.01e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 594.71  on 619  degrees of freedom
+Residual deviance: 539.27  on 616  degrees of freedom
+AIC: 547.27
+
+Number of Fisher Scoring iterations: 5
+

@@ -1,0 +1,2 @@
+"observations","parameters","residual_deviance","residual_df","AIC","max_leverage","leverage_threshold","high_leverage_count","max_cooks_distance","cooks_threshold","influential_count","Brier_score","null_Brier_score"
+620,4,539.26983328259,616,547.26983328259,0.0296993745834474,0.0129032258064516,54,0.0254554818739339,0.0130718954248366,11,0.134585723219792,0.151079604578564

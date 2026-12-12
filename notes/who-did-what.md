@@ -12,12 +12,12 @@ analysis, checking results, writing and coordination.
 | 20 Oct 2026 | Nathan James Marshall | Explored BMI by age and playing position, fitted preliminary linear models and checked their assumptions. | Weeks 1 and 4 – Linear regression and diagnostics | [BMI script](../scripts/01_bmi_exploration.R) |
 | 16 Nov 2026 | Nathan James Marshall   | Compared Poisson models for goals scored, with and without opponent rank, and examined fit and sensitivity to the eight-goal match. | Week 5 – Poisson regression | [Goals exploration](../scripts/02_Goals_Scored_exploration.R) |
 | 3–4 Dec 2026 | Nathan James Marshall   | Extended the analysis to goals conceded, assessed interactions, dispersion and influence, investigated quasi-Poisson sensitivity, and organised reproducible Q2 code, a results table and a figure. | Weeks 3–5 – Inference, diagnostics and count models | [Q2 analysis](../scripts/Q2_Goals_Analysis.R) |
-| 19 Oct 2026 | Hussain Said Abbas Al-Moussawi  | | Week 2 – Introduction to generalised linear models | |
+| 19 Oct 2026 | Hussain Said Abbas Al-Moussawi  | Compared linear probability and binomial logistic regression models, investigated the association between previous injuries and injury probability, conducted likelihood ratio testing and explored Poisson regression for count data. Reproduced the numerical results and generated supporting tables and figures in RStudio. | Week 2 – Introduction to generalised linear models | [GLM script](../scripts/Week_02_GLM_Hussain.R), [Analysis notes](Week_02_GLM_Hussain.md), [Outputs](../outputs/week02/) |
 | 26 Oct 2026 | Rafael Maliq Leong Kwan Wai | | Week 3 – Binomial regression | |
 | 16 Nov 2026 | Hajra Shafiq | Tested associations between injury, position and training load using chi-squared tests and log-linear models | Week 6 – Models for contingency tables I | [Contingency tables script](../scripts/Week%206%20R.code)   |
 | 30 Nov 2026 | Atishaya Jain | | Week 8 – Models for contingency tables II | |
 | 3 Dec 2026 | Rafael Maliq Leong Kwan Wai | | Week 9 – Some specialised models | |
-| 3-4 Dec 2026 | Hussain Said Abbas Al-Moussawi | | Question 1 Analysis | |
+| 3-4 Dec 2026 | Hussain Said Abbas Al-Moussawi | Examined injury patterns across player characteristics, fitted and compared binomial logistic regression models, checked diagnostics and calibration, and interpreted odds ratios and predicted probabilities. | Question A – Player injury analysis (Weeks 1–4) | [R script](../scripts/Question_A_Code.R), [Technical analysis](Question_A_Technical.md), [Report section](Question_A_Report_Draft.md), [Outputs](../outputs/question_A/) |
 | 3-4 Dec 2026 | Rafael Maliq Leong Kwan Wai | | Question 2 Analysis | |
 | 3-4 Dec 2026 | Hajra Shafiq | Analysed injury rates across clubs, investigated player risk factors, fitted logistic regression models and assessed model performance. | Question 3 Analysis | [Question C Code](../scripts/Question_C_Code.R)  |
 | 3-4 Dec 2026 | Atishaya Jain | Explored injury patterns across clubs, identified key player risk factors, and developed and evaluated logistic regression models. | Question 3 Analysis |[Question C Code](../scripts/Atishaya_QuestionCcode)|
@@ -36,7 +36,7 @@ gets injured during the season?*
 
 | Task | Name | Link |
 |------|------|------|
-| Code | Hussain Said Abbas Al-Moussawi | |
+| Code | Hussain Said Abbas Al-Moussawi | [Question A R code](../scripts/Question_A_Code.R), [Technical statistical analysis](Question_A_Technical.md), [Supporting outputs](../outputs/question_A/) |
 | Final draft | Hussain Said Abbas Al-Moussawi | |
 
 ### Question B – Ashford United Goals
