@@ -1,0 +1,85 @@
+# Week 8 - Contingency tables and log-linear models
+# Based on the Weeks 6 and 8 lecture examples.
+players <- read.csv('league_players.csv')
+stopifnot(all(complete.cases(players)), all(players$injured %in% c(0,1)))
+players$injury <- factor(players$injured, levels = c(0,1), labels = c('No','Yes'))
+players$position <- factor(players$position)
+# Exploratory grouping: high load = 4 or 5; history = at least one injury.
+# These are analytical choices, not established clinical thresholds.
+players$load <- factor(ifelse(players$training_load >= 4, 'High','Low'), levels = c('Low','High'))
+players$history <- factor(ifelse(players$prev_injuries > 0, 'Yes','No'), levels = c('No','Yes'))
+
+# 1. Two-way contingency tables and chi-squared tests
+for (v in c('position','load','history')) {
+  tab <- table(players[[v]], players$injury)
+  print(tab)
+  print(prop.table(tab, margin = 1))
+  test <- chisq.test(tab, correct = FALSE)
+  print(test)
+  print(test$expected)
+  if (any(test$expected < 5)) print(fisher.test(tab))
+}
+
+# 2. Connection between logistic and log-linear models
+load.tab <- table(players$load, players$injury)
+load.data <- data.frame(load = rownames(load.tab), No = load.tab[, 'No'], Yes = load.tab[, 'Yes'])
+load.data$load <- factor(load.data$load, levels = c('Low','High'))
+load.bin <- glm(cbind(Yes, No) ~ load, family = binomial, data = load.data)
+load.pois <- glm(Freq ~ Var1 * Var2, family = poisson, data = as.data.frame(load.tab))
+print(summary(load.bin))
+print(summary(load.pois))
+print(exp(coef(load.bin)['loadHigh']))
+print(exp(tail(coef(load.pois), 1)))
+
+# 3. Three-way contingency table
+three.tab <- xtabs(~ load + history + injury, data = players)
+print(three.tab)
+three.data <- as.data.frame(three.tab)
+stopifnot(sum(three.data$Freq) == nrow(players))
+
+# Saturated model and all two-way interactions
+fit.sat <- glm(Freq ~ load * history * injury, family = poisson, data = three.data)
+fit.no3 <- update(fit.sat, . ~ . - load:history:injury)
+print(anova(fit.sat, test = 'Chisq'))
+print(anova(fit.no3, fit.sat, test = 'Chisq'))
+print(pchisq(deviance(fit.no3), df.residual(fit.no3), lower.tail = FALSE))
+print(drop1(fit.no3, test = 'Chisq'))
+print(summary(fit.no3))
+print(cbind(three.data, fitted = round(fitted(fit.no3), 2)))
+
+# 4. Conditional, partial and complete independence models
+# Injury and load conditionally independent given history
+fit.ci <- glm(Freq ~ load * history + history * injury, family = poisson, data = three.data)
+# Injury jointly independent of load and history
+fit.partial <- glm(Freq ~ load * history + injury, family = poisson, data = three.data)
+fit.ind <- glm(Freq ~ load + history + injury, family = poisson, data = three.data)
+print(anova(fit.ci, fit.no3, test = 'Chisq'))
+print(anova(fit.partial, fit.no3, test = 'Chisq'))
+print(anova(fit.ind, fit.no3, test = 'Chisq'))
+print(AIC(fit.sat, fit.no3, fit.ci, fit.partial, fit.ind))
+# Interpret conditional independence only if the relevant reduced model fits adequately.
+# The CI model has the independence graph load -- history -- injury.
+
+# 5. Alternative logistic regression with injury as response
+fit.bin <- glm(injured ~ load + history, family = binomial, data = players)
+fit.bin.int <- update(fit.bin, . ~ load * history)
+print(summary(fit.bin))
+print(anova(fit.bin, fit.bin.int, test = 'Chisq'))
+print(exp(coef(fit.bin)))
+# Compare coefficients with injury interactions in the log-linear model.
+print(coef(fit.no3)[grep(':injury', names(coef(fit.no3)))])
+
+# 6. Marginal and conditional associations
+print(margin.table(three.tab, c(1,3)))
+for (h in dimnames(three.tab)$history) {
+  partial <- three.tab[,h,]
+  print(partial)
+  print(fisher.test(partial))
+}
+print(fisher.test(margin.table(three.tab, c(1,3))))
+# Marginal and conditional odds ratios need not agree.
+
+# 7. Visualisation
+mosaicplot(three.tab, main = 'Training load, previous injuries and injury status', color = TRUE)
+# Limitations: grouping loses information; models do not account for team clustering.
+# This is exploratory analysis, not a replacement for the continuous-predictor model.
