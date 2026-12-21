@@ -25,7 +25,8 @@ analysis, checking results, writing and coordination.
 | 5-7 Dec 2026 | Rafael Maliq Leong Kwan Wai | Analysed goals scored and conceded, fitted and compared Poisson regression models, assessed model fit and calculated predictions. | Question 2 Analysis | [Question 2 Analysis](../scripts/Rafael_Q2Code.R)|
 | 5-7 Dec 2026 | Hajra Shafiq | Analysed injury rates across clubs, investigated player risk factors, fitted logistic regression models and assessed model performance. | Question 3 Analysis | [Question C Code](../scripts/Question_C_Code.R)  |
 | 5-7 Dec 2026 | Atishaya Jain | Explored injury patterns across clubs, identified key player risk factors, and developed and evaluated logistic regression models. | Question 3 Analysis |[Question C Code](../scripts/Atishaya_QuestionCcode)|
-| 8-12 Dec 2026 | Hussain Said Abbas Al-Moussawi | Produced an initial report draft summarising the modelling approach, key findings and statistical interpretations. | Report writing | [Report draft](Question_A_Report_Draft.md), 
+| 8-12 Dec 2026 | Hussain Said Abbas Al-Moussawi | Produced an initial report draft summarising the modelling approach, key findings and statistical interpretations. | Report writing | [Report draft](Question_A_Report_Draft.md),
+| 8-12 Dec 2026 | Rafael Maliq Leong Kwan Wai | Produced an initial draft of Question B, incorporating exploratory data analysis, Poisson regression modelling, model selection and statistical interpretation to assess the robustness of Ashford’s attacking and defensive performance.|[Question 2 draft](../scripts/Q2_draft_Rafael) |
 | 11 Dec 2026 | Nathan James Marshall |  Reviewed the group's R scripts to check that the code ran correctly and was reproducible. | Quality assurance | - |  
 
 
