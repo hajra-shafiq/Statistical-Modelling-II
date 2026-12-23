@@ -29,6 +29,7 @@ analysis, checking results, writing and coordination.
 | 8-12 Dec 2026 | Rafael Maliq Leong Kwan Wai | Produced an initial draft of Question B, incorporating exploratory data analysis, Poisson regression modelling, model selection and statistical interpretation to assess the robustness of Ashford’s attacking and defensive performance.| Question 2 Draft | [Question 2 draft](../scripts/Q2_draft_Rafael) |
 | 8-12 Dec 2026 | Hajra Shafiq | Produced an initial draft of Question 3, integrating exploratory data analysis, hypothesis testing, logistic regression, fixed- and random-effects modelling, model diagnostics and sensitivity analysis into a structured academic report investigating injury risk across clubs. | Question 3 Draft |[Question 3 Draft](../scripts/Question_C_Report_Draft.docx) |
 | 11 Dec 2026 | Nathan James Marshall |  Reviewed the group's R scripts to check that the code ran correctly and was reproducible. | Quality assurance | - |  
+| 23 Dec 2026 | Hajra Shafiq and Hussain Said Abbas Al-Moussawi | Coordinated model consistency between Questions A and C. Hajra revised the club-level analysis, while Hussain developed supporting R scripts for model comparison, reconciliation and sensitivity analysis. | Questions A and C | [Model Reconciliation Checks](../scripts/Analysis_3_Model_Reconciliation.R), [Shared Injury Model](../scripts/Shared_Injury_Model.R) | 
 
 
 
