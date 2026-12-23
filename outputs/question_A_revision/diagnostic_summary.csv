@@ -1,0 +1,2 @@
+"n","parameters","max_leverage","leverage_cutoff","high_leverage","max_Cook","Cook_cutoff","Cook_flagged","std_Pearson_gt3","std_deviance_gt3"
+620,7,0.0521529887916646,0.0225806451612903,75,0.0305608634034273,0.0132013201320132,13,11,0

@@ -1,5 +1,7 @@
 # Question A — Technical Statistical Analysis
 
+**Model development update:** This document records the original additive logistic regression analysis. Following further investigation of the interaction between age and training load, the proposed revised model uses age bands interacting with training load and retains previous injury count. Additional comparisons, diagnostics and predictions are available in the [revised analysis code](../scripts/Question_A_Revision.R), [supporting outputs](../outputs/question_A_revision/) and [report amendments](Injury_Analysis_Final_Handover.md). The original additive specification remains available for comparison and sensitivity analysis.
+
 Sources: official project/data briefs, Week 1–4 lectures and R code, and Week 11 statistical report-writing guidance. All models, likelihood ratio tests, diagnostics and figures were produced and checked in RStudio using base R and the sandwich package. Model estimates, likelihood ratio comparisons, diagnostic statistics and predicted probabilities were checked against the generated numerical outputs.
 
 ## 1. Motivation and validation (task 2)

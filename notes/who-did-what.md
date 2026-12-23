@@ -29,10 +29,9 @@ analysis, checking results, writing and coordination.
 | 8-12 Dec 2026 | Rafael Maliq Leong Kwan Wai | Produced an initial draft of Question B, incorporating exploratory data analysis, Poisson regression modelling, model selection and statistical interpretation to assess the robustness of Ashford’s attacking and defensive performance.| Question 2 Draft | [Question 2 draft](../scripts/Q2_draft_Rafael) |
 | 8-12 Dec 2026 | Hajra Shafiq | Produced an initial draft of Question 3, integrating exploratory data analysis, hypothesis testing, logistic regression, fixed- and random-effects modelling, model diagnostics and sensitivity analysis into a structured academic report investigating injury risk across clubs. | Question 3 Draft |[Question 3 Draft](../scripts/Question_C_Report_Draft.docx) |
 | 11 Dec 2026 | Nathan James Marshall |  Reviewed the group's R scripts to check that the code ran correctly and was reproducible. | Quality assurance | - |  
-| 23 Dec 2026 | Hajra Shafiq and Hussain Said Abbas Al-Moussawi | Coordinated model consistency between Questions A and C. Hajra revised the club-level analysis, while Hussain developed supporting R scripts for model comparison, reconciliation and sensitivity analysis. | Questions A and C | [Model Reconciliation Checks](../scripts/Question_C_Baseline_Check.R) , [Shared Injury Model](../scripts/Shared_Injury_Model.R) | 
-
-
-
+| 23 Dec 2026 | Hussain Said Abbas Al-Moussawi | Extended the initial player injury analysis through further investigation of interaction effects, comparison of alternative logistic regression models, refinement of model selection and assessment of calibration and influence diagnostics. Updated the estimated odds ratios, predicted injury probabilities and supporting figures, and established the revised player-level baseline for further investigation of club effects. | Question A – Binomial regression, model selection and diagnostics | [Analysis 1 code](../scripts/Analysis1_injuries.R), [Model validation](../scripts/Question_A_Revision.R), [Supporting outputs](../outputs/question_A_revision/) |
+| 23 Dec 2026 | Hajra Shafiq and Hussain Said Abbas Al-Moussawi | Coordinated model consistency between Questions A and C. Hajra revised the club-level analysis, while Hussain developed supporting R scripts for model comparison, reconciliation and sensitivity analysis. | Questions A and C | [Model Reconciliation Checks](../scripts/Question_C_Baseline_Check.R), [Shared Injury Model](../scripts/Shared_Injury_Model.R) |
+| 23 Dec 2026 | Hussain Said Abbas Al-Moussawi, Hajra Shafiq and Atishaya Jain | Collaborated on the coordination of the player-level and club-level injury analyses. We consolidated the revised modelling decisions, statistical findings, report amendments and reproducibility requirements into a shared injury analysis handover following the joint work on Questions A and C. | Report integration and group coordination | [Injury analysis handover](Injury_Analysis_Final_Handover.md), [Shared injury model](../scripts/Shared_Injury_Model.R), [Model reconciliation](../scripts/Question_C_Baseline_Check.R) |
 
 ## Contributions to Group Questions
 
@@ -47,6 +46,9 @@ gets injured during the season?*
 | Task | Name | Link |
 |------|------|------|
 | Code | Hussain Said Abbas Al-Moussawi | [Question A R code](../scripts/Question_A_Code.R), [Technical statistical analysis](Question_A_Technical.md), [Supporting outputs](../outputs/question_A/) |
+| Revised model validation and diagnostics | Hussain Said Abbas Al-Moussawi | [Model comparisons](../scripts/Question_A_Revision.R), [Revised outputs](../outputs/question_A_revision/), [Analysis 1 code](../scripts/Analysis1_injuries.R) |
+| Shared model development and coordination with Question C | Hussain Said Abbas Al-Moussawi, Hajra Shafiq and Atishaya Jain | [Shared injury model](../scripts/Shared_Injury_Model.R), [Model reconciliation](../scripts/Question_C_Baseline_Check.R) |
+| Report integration and handover | Hussain Said Abbas Al-Moussawi with input from Hajra Shafiq and Atishaya Jain | [Injury analysis handover](Injury_Analysis_Final_Handover.md) |
 | Final draft | Hussain Said Abbas Al-Moussawi | |
 
 ### Question B – Ashford United Goals
@@ -56,8 +58,8 @@ expected goals scored and conceded?*
 
 | Task | Name | Link |
 |------|------|------|
-| Code – Nathan's analysis | Nathan James Marshall  | [Q2 analysis](../scripts/Q2_Goals_Analysis.R) |
-| Code – Rafael's contribution | Rafael Maliq Leong Kwan Wai  | [Question 2 Analysis](../scripts/Rafael_Q2Code.R)|
+| Code – Nathan's analysis | Nathan James Marshall | [Q2 analysis](../scripts/Q2_Goals_Analysis.R) |
+| Code – Rafael's contribution | Rafael Maliq Leong Kwan Wai | [Question 2 Analysis](../scripts/Rafael_Q2Code.R) |
 | Final draft | Rafael and Nathan | |
 
 ### Question C – Does the Club Matter?
@@ -67,8 +69,10 @@ differences or the characteristics of their players?*
 
 | Task | Name | Link |
 |------|------|------|
-| Code | Hajra Shafiq | [Question C Code](../scripts/Question_C_Code.R), [Question C Analysis](../scripts/Question_C_Analysis.md)  |
-| Code | Atishaya Jain |[Question C Code](../scripts/Atishaya_QuestionCcode) |
+| Code | Hajra Shafiq | [Question C Code](../scripts/Question_C_Code.R), [Question C Analysis](../scripts/Question_C_Analysis.md) |
+| Code | Atishaya Jain | [Question C Code](../scripts/Atishaya_QuestionCcode) |
+| Revised player baseline and club-model reconciliation | Hajra Shafiq and Hussain Said Abbas Al-Moussawi | [Shared injury model](../scripts/Shared_Injury_Model.R), [Model reconciliation](../scripts/Question_C_Baseline_Check.R) |
+| Coordination and report integration | Hajra Shafiq, Atishaya Jain with input from Hussain Said Abbas Al-Moussawi | [Injury analysis handover](Injury_Analysis_Final_Handover.md) |
 | Final draft | Atishaya and Hajra | |
 
 ## Planned work

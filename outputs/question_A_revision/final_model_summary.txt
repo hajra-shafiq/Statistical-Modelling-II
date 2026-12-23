@@ -1,0 +1,24 @@
+
+Call:
+glm(formula = f, family = binomial(link = "logit"), data = d)
+
+Coefficients:
+                            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)                 -1.30085    0.69757  -1.865  0.06220 .  
+age_band24-27               -1.96251    0.94104  -2.085  0.03703 *  
+age_band28+                 -3.01348    1.03093  -2.923  0.00347 ** 
+training_load               -0.42139    0.23384  -1.802  0.07154 .  
+prev_injuries                0.51777    0.09328   5.551 2.84e-08 ***
+age_band24-27:training_load  0.78797    0.29372   2.683  0.00730 ** 
+age_band28+:training_load    1.21436    0.31001   3.917 8.96e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 594.71  on 619  degrees of freedom
+Residual deviance: 525.68  on 613  degrees of freedom
+AIC: 539.68
+
+Number of Fisher Scoring iterations: 5
+

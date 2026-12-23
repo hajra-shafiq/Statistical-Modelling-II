@@ -29,3 +29,4 @@ injury_or <- function(model, covariance = vcov(model), estimates = coef(model)) 
   data.frame(comparison = rownames(X), OR = exp(eta),
              lower = exp(eta - qnorm(.975)*se),
              upper = exp(eta + qnorm(.975)*se), row.names = NULL)
+}
