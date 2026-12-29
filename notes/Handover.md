@@ -35,3 +35,23 @@ The original Question A candidate core formula was `injured ~ age + training_loa
 - [Statistical decisions](decision-notes_Hussain_PROPOSED.md)
 - [Reproducible R code](../scripts/Question_A_Code.R)
 - [Statistical outputs](../outputs/question_A/)
+
+
+## Supplementary predictive validation
+
+Leave-one-club-out cross-validation was retained as a
+supplementary model assessment. The continuous interaction
+achieved lower AIC, Brier score and log-loss than the
+age-band interaction.
+
+Nevertheless, the banded specification was retained
+because the primary objective is to interpret age-specific
+injury associations rather than optimise prediction.
+This acknowledges the trade-off between predictive
+performance and practical interpretability.
+
+Cross-validation is an internal comparison of fixed
+candidate specifications, not independent validation
+of the complete model-selection process.
+
+[Supporting model comparisons](../outputs/question_A_revision/candidate_models.csv)

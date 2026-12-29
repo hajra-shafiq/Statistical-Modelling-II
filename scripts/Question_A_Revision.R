@@ -99,6 +99,45 @@ comparison <- do.call(rbind, lapply(names(models), function(name) {
              Brier = mean((players$injured-fitted(m))^2),
              as.list(hl(m)))
 }))
+
+# Supplementary leave-one-club-out cross-validation.
+# Used to compare predictive performance, not to select
+# the final model automatically.
+
+club_cv <- function(formula) {
+  ph <- rep(NA_real_, nrow(players))
+  
+  for (club in levels(players$team)) {
+    hold <- players$team == club
+    train <- fit(formula, players[!hold, ])
+    ph[hold] <- predict(
+      train, players[hold, ],
+      type = "response"
+    )
+  }
+  
+  stopifnot(all(is.finite(ph)))
+  
+  safe <- pmin(pmax(ph, 1e-12), 1 - 1e-12)
+  
+  c(
+    CV_Brier = mean((players$injured - ph)^2),
+    CV_logloss = -mean(
+      players$injured * log(safe) +
+        (1 - players$injured) * log1p(-safe)
+    )
+  )
+}
+
+cv_results <- t(vapply(
+  models,
+  function(m) club_cv(formula(m)),
+  numeric(2)
+))
+
+comparison$CV_Brier <- cv_results[comparison$model, "CV_Brier"]
+comparison$CV_logloss <- cv_results[comparison$model, "CV_logloss"]
+
 print(comparison)
 save_table(comparison, "candidate_models")
 
