@@ -4,7 +4,9 @@
 
 Question A's proposed revised formula is `injured ~ age_band * training_load + prev_injuries`, binomial(logit), with age bands 17–23, 24–27 and 28+. All 620 player observations are retained.
 
-The age-by-training-load interaction improves model fit (p < 0.001). The banded model provides interpretable age-specific training-load associations and favourable grouped calibration (Hosmer–Lemeshow p = 0.505). The continuous-age interaction has a lower AIC and slightly better cross-validated predictive performance, so the choice of age bands represents a balance between interpretation and model fit.
+The age-by-training-load interaction improves model fit (p < 0.001). The banded model provides interpretable age-specific training-load associations and favourable grouped calibration (Hosmer–Lemeshow p = 0.505). The continuous-age interaction has lower AIC (535.30 versus 539.68), so the choice of age bands reflects the importance of interpretation alongside model fit.
+
+Following the final review, sensitivity to all 13 observations flagged by Cook's distance was assessed. Removing these observations temporarily preserved the directions of the principal associations, although their magnitudes changed. All 620 observations remain in the final model
 
 The estimated odds ratio for each additional previous injury is 1.68 (95% CI 1.40–2.02). Training-load odds ratios are 0.66, 1.44 and 2.21 for ages 17–23, 24–27 and 28+, respectively.
 

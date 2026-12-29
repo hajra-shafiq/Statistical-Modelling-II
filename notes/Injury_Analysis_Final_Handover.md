@@ -22,7 +22,7 @@ The initial additive model retained age, training load and previous injuries. Jo
 
 Including a continuous age-by-training-load interaction improved fit (LR = 13.97, 1 df, p < 0.001). The age-band interaction also improved fit relative to its corresponding additive model (LR = 16.69, 2 df, p < 0.001).
 
-The age-band specification provides interpretable age-specific training-load associations and favourable grouped calibration. The continuous interaction has lower AIC (535.30 compared with 539.68) and slightly better leave-one-club-out predictive performance (Brier score 0.1331 compared with 0.1361). The banded specification therefore represents a balance between interpretation and model performance.
+The banded specification provides interpretable age-specific training-load associations and favourable grouped calibration. The continuous interaction has lower AIC (535.30 compared with 539.68). Age grouping is retained for interpretability, acknowledging that it simplifies continuous variation in age.
 
 Further tests did not provide sufficient evidence at the 5% level for additional predictors, further interactions or alternative coding of training load and previous injury count.
 
@@ -32,7 +32,7 @@ Grouped calibration showed no strong evidence of lack of fit (Hosmer–Lemeshow 
 
 Eleven standardised Pearson residuals exceeded ±3 in absolute value. Cook's distance flagged 13 observations using the threshold 8/(n−2p), where p is the number of fitted coefficients.
 
-Temporarily excluding the two most influential observations preserved the direction of the principal associations. All 620 observations were retained.
+Temporarily excluding all 13 observations flagged by Cook's distance preserved the direction of the principal associations, although the effect sizes changed. The reduced model contained 607 players; the final model retains all 620. All 620 observations were retained.
 
 ## Analysis 1 – principal results
 

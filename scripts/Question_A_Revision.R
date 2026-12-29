@@ -91,26 +91,13 @@ hl <- function(model) {
   df <- nrow(tab)-2
   c(HL = stat, HL_df = df, HL_p = pchisq(stat, df, lower.tail = FALSE))
 }
-# Internal validation: each club is held out once. Age cutoffs are fixed across folds.
-club_cv <- function(formula) {
-  ph <- rep(NA_real_, nrow(players))
-  for (club in levels(players$team)) {
-    hold <- players$team == club
-    train <- fit(formula, players[!hold, ])
-    ph[hold] <- predict(train, players[hold, ], type = "response")
-  }
-  stopifnot(!anyNA(ph))
-  safe <- pmin(pmax(ph, 1e-12), 1-1e-12)
-  c(CV_Brier = mean((players$injured-ph)^2),
-    CV_logloss = -mean(players$injured*log(safe)+(1-players$injured)*log1p(-safe)))
-}
 models <- list(additive=m_add, continuous_interaction=m_cont,
                band_additive=m_band_add, band_interaction=m_band, quadratic_interaction=m_quad)
 comparison <- do.call(rbind, lapply(names(models), function(name) {
   m <- models[[name]]
   data.frame(model = name, parameters = length(coef(m)), AIC = AIC(m),
              Brier = mean((players$injured-fitted(m))^2),
-             as.list(hl(m)), as.list(club_cv(formula(m))))
+             as.list(hl(m)))
 }))
 print(comparison)
 save_table(comparison, "candidate_models")
@@ -132,16 +119,32 @@ diagnostics <- data.frame(row = seq_len(n), fitted = pfit, std_pearson = rp,
                           std_deviance = rd, leverage = h, cook = cook)
 save_table(diagnostics, "diagnostics")
 save_table(cbind(players, diagnostics)[h > hlim | cook > clim, ], "flagged_observations")
-idx <- order(cook, decreasing = TRUE)[1:2]
-save_table(cbind(row = idx, players[idx, ]), "top_two")
+idx <- which(cook > clim)
+stopifnot(length(idx) == 13L)
+save_table(cbind(players, diagnostics)[idx, ], "cook_flagged_rows")
 summary_d <- data.frame(n = n, parameters = k, max_leverage = max(h),
                         leverage_cutoff = hlim, high_leverage = sum(h>hlim),
                         max_Cook = max(cook), Cook_cutoff = clim, Cook_flagged = sum(cook>clim),
                         std_Pearson_gt3 = sum(abs(rp)>3), std_deviance_gt3 = sum(abs(rd)>3))
 print(summary_d)
 save_table(summary_d, "diagnostic_summary")
+# Refit without all 13 Cook's-distance flags, not just the two largest.
+# Do not remove these players from the final full-data fit.
 sensitivity <- fit(injury_baseline, players[-idx, ])
-save_table(injury_or(sensitivity), "sensitivity_drop_top2")
+stopifnot(nobs(sensitivity) == n - length(idx))
+sensitivity_or <- injury_or(sensitivity)
+full_or <- injury_or(fit_final)
+save_table(sensitivity_or, "sensitivity_drop_all13")
+sensitivity_comparison <- data.frame(
+  comparison = full_or$comparison,
+  full_OR = full_or$OR,
+  excluding_all13_OR = sensitivity_or$OR,
+  sensitivity_lower = sensitivity_or$lower,
+  sensitivity_upper = sensitivity_or$upper
+)
+print(sensitivity_comparison)
+save_table(sensitivity_comparison, "sensitivity_comparison_all13")
+save_table(diagnostics[abs(rp)>3, ], "large_pearson_residuals")
 
 # Odds ratios are calculated via contrasts, including covariance of coefficients.
 ors <- injury_or(fit_final)

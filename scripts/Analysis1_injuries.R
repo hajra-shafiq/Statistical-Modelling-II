@@ -68,7 +68,7 @@ hosmer <- function(fit) {
 round(rbind(additive = hosmer(fit.main), continuous = hosmer(fit.lin),
             banded = hosmer(fit.final), quadratic = hosmer(fit.quad)), 3)
 # The banded model is interpretable and has favourable grouped calibration.
-# The continuous interaction has lower AIC; see supplementary validation.
+# The continuous interaction has lower AIC; age bands simplify interpretation.
 
 # Reassess predictor terms under the retained interaction model.
 drop1(fit.final, test = "Chisq")
@@ -96,10 +96,19 @@ c(Pearson_gt3 = sum(abs(r.pearson) > 3), deviance_gt3 = sum(abs(r.deviance) > 3)
   max_leverage = max(h), high_leverage = sum(h > h.limit),
   max_Cook = max(cook), flagged = sum(cook > cook.limit))
 
-# Sensitivity to the two largest Cook's distances; retain all valid rows.
-influential <- order(cook, decreasing = TRUE)[1:2]
-influential
+# Sensitivity to all observations exceeding the Cook's distance threshold.
+# The full-data model remains the final model.
+influential <- which(cook > cook.limit)
+stopifnot(length(influential) == 13L)
+print(influential)
 fit.sensitivity <- update(fit.final, data = players[-influential, ])
+stopifnot(fit.sensitivity$converged,
+          nobs(fit.sensitivity) == n - length(influential))
+# Verify the report's description of the large Pearson residuals.
+print(data.frame(row = which(abs(r.pearson) > 3),
+                 injured = players$injured[abs(r.pearson) > 3],
+                 fitted_risk = fitted(fit.final)[abs(r.pearson) > 3],
+                 standardised_Pearson = r.pearson[abs(r.pearson) > 3]))
 
 # Age-specific odds ratios and Wald intervals accounting for covariance.
 load.or <- function(fit, int = NULL) {
